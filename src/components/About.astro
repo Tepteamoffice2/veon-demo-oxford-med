@@ -1,0 +1,19 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { legal } from "../data/site";
+---
+<section id="pro-merezhu" class="section about" aria-labelledby="about-title">
+  <div class="container about__grid">
+    <h2 id="about-title">Про мережу</h2>
+    <div class="about__body">
+      <p class="about__statement">
+        Oxford Medical — це {legal.name}, код ЄДРПОУ {legal.code}. У мережі 14 адрес у Києві та клініка в Ірпені, цілодобовий стаціонар на Березняківській, 30б і рентгенсистема GE HealthCare. З 2020 року в мережі — репродуктивна клініка ilaya. Для пацієнтів діє програма лояльності «Оксфорд Медікал».
+      </p>
+      <ul class="inline-links about__links">
+        <li><FutureLink>Ліцензії</FutureLink></li>
+        <li><FutureLink>Лікарі</FutureLink></li>
+        <li><FutureLink>Відгуки</FutureLink></li>
+      </ul>
+    </div>
+  </div>
+</section>

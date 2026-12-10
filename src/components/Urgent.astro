@@ -1,0 +1,21 @@
+---
+import { phones } from "../data/site";
+---
+<section id="nevidkladna" class="section urgent" aria-labelledby="urgent-title" data-rec="R-110">
+  <div class="container urgent__grid">
+    <h2 id="urgent-title" class="urgent__title">Невідкладна допомога</h2>
+    <a class="urgent__figure" href={phones.urgent.href} data-rec="R-110,R-115">
+      <span class="visually-hidden">Зателефонувати на короткий номер </span>2044
+    </a>
+    <div class="urgent__facts">
+      <p class="urgent__lead">Короткий номер для виклику лікаря і невідкладної допомоги.</p>
+      <ul class="urgent__list">
+        <li>Прибудемо в найближчий час</li>
+        <li>Всі райони Києва і передмістя</li>
+        <li>Цілодобовий стаціонар — вул. Березняківська, 30б</li>
+        <li>Цілодобовий травмпункт — вул. Михайла Гришка, 1</li>
+      </ul>
+      <p class="urgent__plan">Плановий запис до лікаря — <a href={phones.main.href} data-rec="R-115">{phones.main.label}</a></p>
+    </div>
+  </div>
+</section>

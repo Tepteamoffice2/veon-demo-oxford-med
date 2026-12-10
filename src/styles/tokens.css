@@ -1,0 +1,70 @@
+/* Hallmark · shape: atlas-first index (map of 15 places → index → price list → one dark field → statement → booking) · genre: editorial · theme: custom · job: book · idea: "Fifteen diamonds: the O-diamond of the logo marks each clinic at its real coordinates, and every one leads to a single number (044) 204-40-40" · vibe: "calm, exact, civic wayfinding, one number"
+ * paper: #F6F9FA · accent: #6BD333 (call) + #F65701 (2044 only) · display: Tenor Sans · body: Mulish · hero: two-line H1, one sentence, green call button with the full number, then a full-width field of 15 diamonds at true coordinates · nav: white sticky bar, logo, 7 anchors, full number, 2044, outline Записатись · footer: light well, four columns, no giant logo · imagery: none (logo + data graphic) · surface: absolute (pure white only for the sticky header and form fields, per concept) · signature: the field of 15 diamonds on real coordinates
+ * axes: cool-paper/humanist-display/brand-green · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery, no client photo is good enough, so the hero is a data graphic built from the real clinic coordinates instead of stock */
+/* Hallmark · waive 44c · the field of 15 diamonds is the concept signature and continues below the 1440x900 fold by design; H1, the call button with the full number, «Знайти клініку поруч» and 2044 all sit above the fold · concept.md «Первый экран»: «нижче на всю ширину — поле з 15 ромбів» (approved concept) */
+/* Hallmark · waive 7b · --color-white is used only on the sticky header, its menu panel and form fields · concept.md §8 palette: «Білий #FFFFFF — лише тло шапки й полів форми» (approved concept) */
+/* Hallmark · waive 77 · #pro-merezhu is a single display-face statement across ten columns · concept.md §5: «Один великий абзац-довідка… замість лічильників» — no photos or counters are available to add mass without inventing them */
+/* Hallmark · F4 · two filled recipes on purpose: green = the call (primary action), orange = 2044 only (urgent); concept.md §5 gives each colour one job and keeps 2044 smaller than the call button */
+/* Client design tokens — only from design/concept.md (veon-concept colors, fonts). R-113: muted text #4A5D6A ≥ 6:1. */
+:root {
+  /* palette (concept §8) */
+  --color-bg: #F6F9FA;          /* paper */
+  --color-text: #0F2535;        /* ink; also the one dark field */
+  --color-muted: #4A5D6A;       /* secondary text, 6.48 on paper */
+  --color-link: #0565A8;        /* links, focus ring on light */
+  --color-place: #037ACD;       /* diamond outline, active edges */
+  --color-brand: #1DB7ED;       /* 24/7 diamond fill, focus on dark */
+  --color-well: #E3F4FB;        /* Check-up well, footer */
+  --color-action: #6BD333;      /* primary call button only */
+  --color-urgent: #F65701;      /* 2044 only */
+  --color-rule: #D5E0E6;        /* hairlines */
+  --color-field: #7E929E;       /* form field edges */
+  --color-white: #FFFFFF;       /* header and form field surface */
+  --color-accent: var(--color-link);
+  --color-on-dark: var(--color-bg);
+  --color-on-dark-muted: #B9C7D0; /* derived tint of paper on ink for secondary text in the dark field (9.6:1) */
+  --color-action-hover: #5BBF27;
+  --color-urgent-hover: #FF6A1A;
+  --color-ink-hover: #1B3A50;
+  --shadow-pop: 0 1px 2px rgb(15 37 53 / .06);
+
+  /* type */
+  --font-display: "Tenor Sans", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Mulish", "Segoe UI", system-ui, sans-serif;
+  --fs-h1: clamp(2.25rem, 1.6rem + 2.8vw, 4rem);      /* 36 → 64 */
+  --fs-h2: clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem);  /* 30 → 44 */
+  --fs-h3: clamp(1.3125rem, 1.25rem + .3vw, 1.5rem);  /* 21 → 24 */
+  --fs-group: clamp(1.5rem, 1.2rem + 1.3vw, 2rem);    /* 24 → 32 */
+  --fs-lead: clamp(1.0625rem, 1rem + .4vw, 1.25rem);
+  --fs-body: clamp(1rem, .97rem + .12vw, 1.0625rem);  /* 16 → 17 */
+  --fs-small: .875rem;
+  --fs-statement: clamp(1.5rem, 1.1rem + 1.6vw, 2.375rem);
+  --fs-figure: clamp(6rem, 16vw, 12rem);              /* 96 → 192 */
+  --fs-number: clamp(2.25rem, 1.4rem + 3.6vw, 4.5rem);
+  --lh-tight: 1.08;
+  --lh-text: 1.55;
+
+  /* space (4/8 rhythm) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 40px; --s-7: 64px; --s-8: 96px; --s-9: 144px;
+  --section-gap: var(--s-8);
+  --space: 20px;                /* page gutter 390 */
+  --container: 1280px;
+  --gutter: 24px;
+  --header-h: 64px;
+  --radius: 6px;
+  --btn-h: 56px;
+  --tap: 44px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 420ms;
+  --dur-fast: 120ms;
+  --dur-mid: 220ms;
+}
+@media (min-width: 768px) {
+  :root { --space: 24px; --header-h: 72px; --btn-h: 52px; }
+}
+@media (min-width: 1024px) {
+  :root { --section-gap: var(--s-9); }
+}

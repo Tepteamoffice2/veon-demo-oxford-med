@@ -1,0 +1,51 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Clinics from "../components/Clinics.astro";
+import Directions from "../components/Directions.astro";
+import Checkup from "../components/Checkup.astro";
+import Urgent from "../components/Urgent.astro";
+import About from "../components/About.astro";
+import Booking from "../components/Booking.astro";
+import Footer from "../components/Footer.astro";
+import { clinics, legal, socials } from "../data/site";
+
+const title = "Oxford Medical — мережа приватних клінік у Києві та Ірпені | (044) 204-40-40";
+const description = "15 адрес у Києві та Ірпені, понад 40 напрямів, Check-up з цінами, невідкладна допомога 2044. Запис за телефоном (044) 204-40-40.";
+
+const ld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MedicalOrganization",
+      "@id": "#org",
+      name: "Oxford Medical",
+      legalName: legal.name,
+      telephone: ["+380442044040", "+380932044141", "+380962044141", "+380992044141"],
+      sameAs: socials.map((s) => s.href),
+    },
+    ...clinics.map((c) => ({
+      "@type": "MedicalClinic",
+      name: `Oxford Medical, ${c.address}`,
+      parentOrganization: { "@id": "#org" },
+      telephone: "+380442044040",
+      address: { "@type": "PostalAddress", streetAddress: c.address, addressLocality: c.city, addressCountry: "UA" },
+      geo: { "@type": "GeoCoordinates", latitude: c.lat, longitude: c.lon },
+      openingHours: c.oh,
+    })),
+  ],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+  <Hero />
+  <Clinics />
+  <Directions />
+  <Checkup />
+  <Urgent />
+  <About />
+  <Booking />
+  <Footer slot="footer" />
+</Base>

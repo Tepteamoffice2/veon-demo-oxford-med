@@ -1,0 +1,73 @@
+---
+import Icon from "./Icon.astro";
+import { clinics, phones } from "../data/site";
+
+// Equirectangular projection at Kyiv's latitude: x = lon · cos(50.45°), y = lat. Positions are % of the field.
+const k = Math.cos((50.45 * Math.PI) / 180);
+const xs = clinics.map((c) => c.lon * k);
+const ys = clinics.map((c) => c.lat);
+const [x0, x1] = [Math.min(...xs), Math.max(...xs)];
+const [y0, y1] = [Math.min(...ys), Math.max(...ys)];
+const ratio = (x1 - x0) / (y1 - y0);
+const order = [...clinics].sort((a, b) => a.lon - b.lon).map((c) => c.id);
+const pins = clinics.map((c) => ({
+  ...c,
+  x: (((c.lon * k) - x0) / (x1 - x0)) * 100,
+  y: ((y1 - c.lat) / (y1 - y0)) * 100,
+  i: order.indexOf(c.id),
+}));
+---
+<section id="hero" class="hero" data-rec="R-109,R-110,G-R004,MA-R001,S-R014">
+  <div class="container hero__text">
+    <h1 class="hero__title">Мережа приватних клінік<br /> Oxford Medical у Києві та Ірпені</h1>
+    <div class="hero__row">
+      <p class="hero__lead">П’ятнадцять адрес і один номер: оператор кол-центру запише вас у клініку, яка ближче до дому чи роботи.</p>
+      <div class="hero__actions">
+        <a class="btn btn--call btn--lg" href={phones.main.href} data-rec="R-109,R-115">
+          <Icon name="phone" /><span>Зателефонувати</span> <span>{phones.main.label}</span>
+        </a>
+        <a class="text-link hero__find" href="#kliniky">Знайти клініку поруч</a>
+      </div>
+    </div>
+    <p class="hero__urgent" data-rec="R-110">
+      Невідкладна допомога — <a class="urgent-link" href={phones.urgent.href}>2044</a>
+    </p>
+  </div>
+
+  <figure class="container atlas" data-rec="R-108">
+    <div class="atlas__field" style={`--ratio:${ratio.toFixed(3)}`} data-atlas>
+      {pins.map((p) => (
+        <a
+          class:list={["pin", { "pin--allday": p.allDay, "pin--irpin": p.city === "Ірпінь", "pin--end": p.x > 70 }]}
+          href={`#klinika-${p.id}`}
+          style={`--x:${p.x.toFixed(2)}%;--y:${p.y.toFixed(2)}%;--i:${p.i}`}
+        >
+          <span class="pin__mark" aria-hidden="true"></span>
+          <span class="pin__label">
+            {p.city === "Ірпінь" ? (
+              <><span class="pin__metro">Ірпінь</span><span class="pin__addr">{p.address}</span></>
+            ) : (
+              <><span class="pin__metro">{p.metro}</span><span class="pin__addr">{p.address}</span></>
+            )}
+            {p.allDay && <span class="pin__addr">Цілодобово</span>}
+          </span>
+        </a>
+      ))}
+    </div>
+    <figcaption class="atlas__caption">
+      <span>14 адрес у Києві й одна в Ірпені — кожен ромб стоїть на справжніх координатах клініки.</span>
+      <span class="atlas__legend"><span class="pin__mark pin__mark--legend" aria-hidden="true"></span>клініка <span class="pin__mark pin__mark--legend pin__mark--fill" aria-hidden="true"></span>цілодобово</span>
+    </figcaption>
+  </figure>
+</section>
+
+<script>
+  // On phones the diamonds are too close for a finger: the field becomes a picture, the index below is the way in.
+  const field = document.querySelector<HTMLElement>("[data-atlas]");
+  if (field) {
+    const narrow = window.matchMedia("(max-width: 767px)");
+    const sync = () => { field.inert = narrow.matches; };
+    sync();
+    narrow.addEventListener("change", sync);
+  }
+</script>

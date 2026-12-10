@@ -1,0 +1,30 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { directionGroups, phones } from "../data/site";
+
+const plural = (n: number) => (n % 10 === 1 && n % 100 !== 11 ? "напрям" : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? "напрями" : "напрямів");
+---
+<section id="napriamy" class="section directions" aria-labelledby="napriamy-title">
+  <div class="container directions__grid">
+    <div class="directions__head">
+      <h2 id="napriamy-title">Напрями</h2>
+      <p class="section-head__lead">Від педіатрії й вакцинації до МРТ, ЕКЗ і стаціонару. Відкрийте групу, щоб побачити відділення; записатися до лікаря будь-якого напряму можна за телефоном.</p>
+      <a class="btn btn--call" href={phones.main.href} data-rec="R-115"><Icon name="phone" />Записатися: {phones.main.label}</a>
+    </div>
+    <div class="directions__list">
+      {directionGroups.map((g) => (
+        <details class="group">
+          <summary class="group__summary">
+            <h3 class="group__title">{g.title}</h3>
+            <span class="group__count">{g.items.length} {plural(g.items.length)}</span>
+            <span class="group__sign" aria-hidden="true"></span>
+          </summary>
+          <ul class="group__items">
+            {g.items.map((item) => <li><FutureLink class="group__item">{item}</FutureLink></li>)}
+          </ul>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

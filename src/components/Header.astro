@@ -1,0 +1,86 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import logo from "../assets/logo.svg?url";
+import { phones } from "../data/site";
+
+const nav = [
+  { label: "Клініки", href: "#kliniky" },
+  { label: "Напрями", href: "#napriamy" },
+  { label: "Check-up і ціни", href: "#check-up" },
+  { label: "Невідкладна", href: "#nevidkladna" },
+  { label: "Про мережу", href: "#pro-merezhu" },
+  { label: "Лікарі", href: null },
+  { label: "Контакти", href: "#footer" },
+];
+---
+<header class="site-header" data-rec="R-110,R-114">
+  <div class="container site-header__bar">
+    <a class="brand" href="#top">
+      <img src={logo} alt="Oxford Medical, на початок сторінки" width="92" height="34" />
+    </a>
+
+    <nav class="nav" aria-label="Головне меню">
+      <ul class="nav__list">
+        {nav.map((item) => (
+          <li>
+            {item.href ? <a class="nav__link" href={item.href}>{item.label}</a> : <FutureLink class="nav__link">{item.label}</FutureLink>}
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="header-phone" href={phones.main.href} data-rec="R-109,R-115">
+        <Icon name="phone" />
+        <span class="header-phone__num">{phones.main.label}</span>
+      </a>
+      <a class="btn btn--urgent btn--sm" href={phones.urgent.href} data-rec="R-110,R-115">
+        <span class="visually-hidden">Невідкладна допомога </span>2044
+      </a>
+      <a class="btn btn--ghost btn--sm header-book" href="#zapys">Записатись</a>
+
+      <details class="menu" data-menu>
+        <summary class="menu__toggle">
+          <span class="menu__icon menu__icon--open"><Icon name="menu" size={22} /></span>
+          <span class="menu__icon menu__icon--close"><Icon name="close" size={22} /></span>
+          <span class="visually-hidden">Меню</span>
+        </summary>
+        <div class="menu__panel">
+          <nav aria-label="Меню сайту">
+            <ul class="menu__list">
+              {nav.map((item) => (
+                <li>
+                  {item.href ? <a class="menu__link" href={item.href}>{item.label}</a> : <FutureLink class="menu__link">{item.label}</FutureLink>}
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div class="menu__foot">
+            <a class="btn btn--call btn--block" href={phones.main.href}><Icon name="phone" />Зателефонувати {phones.main.label}</a>
+            <a class="btn btn--ghost btn--block" href="#zapys">Записатись</a>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Close the mobile menu after choosing an anchor or pressing Escape. Without JS the <details> menu still opens and closes.
+  const menu = document.querySelector<HTMLDetailsElement>("[data-menu]");
+  if (menu) {
+    menu.addEventListener("click", (e) => {
+      const t = e.target as HTMLElement;
+      if (t.closest("a[href^='#']")) menu.open = false;
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && menu.open) {
+        menu.open = false;
+        menu.querySelector("summary")?.focus();
+      }
+    });
+    const wide = window.matchMedia("(min-width: 1200px)");
+    wide.addEventListener("change", () => { if (wide.matches) menu.open = false; });
+  }
+</script>

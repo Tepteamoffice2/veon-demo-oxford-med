@@ -1,0 +1,49 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { emails, legal, phones, socials } from "../data/site";
+---
+<footer id="footer" class="site-footer" data-rec="S-R012">
+  <div class="container site-footer__grid">
+    <div class="site-footer__col">
+      <h2 class="site-footer__title">Дзвінок</h2>
+      <a class="site-footer__big" href={phones.main.href} data-rec="R-115">{phones.main.label}</a>
+      <ul>
+        {phones.mobile.map((m) => <li><a href={m.href}>{m.label}</a></li>)}
+        <li><a href={phones.urgent.href}>2044 — невідкладна допомога</a></li>
+      </ul>
+    </div>
+    <div class="site-footer__col">
+      <h2 class="site-footer__title">Клініки</h2>
+      <ul>
+        <li><a href="#kliniky">15 адрес з графіком роботи</a></li>
+        <li><a href="#klinika-berezniakivska">Цілодобовий стаціонар</a></li>
+        <li><a href="#nevidkladna">Невідкладна допомога</a></li>
+        <li><a href="#zapys">Запис на прийом</a></li>
+      </ul>
+    </div>
+    <div class="site-footer__col">
+      <h2 class="site-footer__title">Пошта й соцмережі</h2>
+      <ul>
+        {emails.map((e) => <li><a href={`mailto:${e.label}`}>{e.label}</a><span class="site-footer__note"> — {e.note}</span></li>)}
+      </ul>
+      <ul class="site-footer__social">
+        {socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}
+      </ul>
+    </div>
+    <div class="site-footer__col">
+      <h2 class="site-footer__title">Документи</h2>
+      <ul>
+        <li><FutureLink>Ліцензії</FutureLink></li>
+        <li><FutureLink>Угода користувача</FutureLink></li>
+        <li><FutureLink>Положення про захист персональних даних</FutureLink></li>
+        <li><FutureLink>Публічний договір</FutureLink></li>
+        <li><FutureLink>Партнерам</FutureLink></li>
+        <li><FutureLink>Вакансії</FutureLink></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container site-footer__legal">
+    <p>{legal.name}, код ЄДРПОУ {legal.code}. Київ та Ірпінь.</p>
+    <p>Мова сайту: українська. <FutureLink>English</FutureLink></p>
+  </div>
+</footer>

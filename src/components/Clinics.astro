@@ -1,0 +1,76 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { clinics, phones, routeHref } from "../data/site";
+
+const searchText = (c: (typeof clinics)[number]) =>
+  [c.address, c.city, c.metro ?? "", c.note ?? "", c.allDay ? "цілодобово" : ""].join(" ").toLowerCase();
+---
+<section id="kliniky" class="section clinics" aria-labelledby="kliniky-title" data-rec="R-108,G-R007">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="kliniky-title">15 адрес мережі</h2>
+      <p class="section-head__lead">14 клінік у Києві й одна в Ірпені. Графік у кожної свій, записує в будь-яку з них один кол-центр.</p>
+      <a class="btn btn--call section-head__call" href={phones.main.href} data-rec="R-115"><Icon name="phone" />{phones.main.label}</a>
+    </div>
+
+    <div class="finder" data-finder hidden>
+      <label class="finder__label" for="finder-input">Знайти за вулицею, станцією метро або містом</label>
+      <div class="finder__row">
+        <input class="field finder__input" id="finder-input" type="search" autocomplete="off" placeholder="Наприклад, Позняки або Глибочицька" aria-describedby="finder-count" />
+        <p class="finder__count" id="finder-count" aria-live="polite">Знайдено: <span data-count>{clinics.length}</span></p>
+      </div>
+    </div>
+
+    <ol class="index" data-index>
+      {clinics.map((c) => (
+        <li class:list={["index__item", { "is-allday": c.allDay }]} id={`klinika-${c.id}`} data-search={searchText(c)}>
+          <span class="index__mark" aria-hidden="true"></span>
+          <p class="index__metro">{c.city === "Ірпінь" ? "Ірпінь" : `метро ${c.metro}`}</p>
+          <h3 class="index__addr">{c.address}</h3>
+          <p class="index__hours">
+            {c.allDay ? <strong>Цілодобово</strong> : c.hours}
+            {c.note && <span class="index__note">{c.allDay ? `, ${c.note}` : `; ${c.note}`}</span>}
+          </p>
+          <div class="index__actions">
+            <a class="index__act" href={phones.main.href} data-rec="R-115"><Icon name="phone" size={18} />Зателефонувати<span class="visually-hidden"> у клініку на адресі {c.address}</span></a>
+            <a class="index__act" href={routeHref(c)} target="_blank" rel="noopener"><Icon name="route" size={18} />Маршрут<span class="visually-hidden"> до {c.address} (Google Maps, нове вікно)</span></a>
+            <FutureLink class="index__future">Сторінка клініки</FutureLink>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <p class="finder__empty" data-empty hidden>
+      Нічого не знайдено — зателефонуйте <a class="text-link" href={phones.main.href}>{phones.main.label}</a>, оператор підкаже найближчу клініку.
+    </p>
+  </div>
+</section>
+
+<script>
+  // Real client-side filter (nothing is sent anywhere). Without JS the full index is shown and the field stays hidden.
+  const box = document.querySelector<HTMLElement>("[data-finder]");
+  const input = document.querySelector<HTMLInputElement>("#finder-input");
+  const items = [...document.querySelectorAll<HTMLLIElement>("[data-index] > li")];
+  const count = document.querySelector<HTMLElement>("[data-count]");
+  const empty = document.querySelector<HTMLElement>("[data-empty]");
+  if (box && input && count && empty) {
+    box.hidden = false;
+    const norm = (s: string) => s.toLowerCase().replace(/[’'ʼ`]/g, "").replace(/\s+/g, " ").trim();
+    input.addEventListener("input", () => {
+      const q = norm(input.value);
+      let n = 0;
+      for (const li of items) {
+        const hit = !q || norm(li.dataset.search ?? "").includes(q);
+        if (hit && li.hidden) {
+          li.classList.remove("is-shown");
+          void li.offsetWidth;
+          li.classList.add("is-shown");
+        }
+        li.hidden = !hit;
+        if (hit) n++;
+      }
+      count.textContent = String(n);
+      empty.hidden = n > 0;
+    });
+  }
+</script>

@@ -1,0 +1,37 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { checkups, phones } from "../data/site";
+---
+<section id="check-up" class="section checkup" aria-labelledby="checkup-title" data-rec="R-111,G-R005">
+  <div class="container checkup__well">
+    <div class="checkup__head">
+      <h2 id="checkup-title">Check-up і ціни</h2>
+      <p class="section-head__lead">Програми обстеження з цінами, як вони вказані на сайті мережі. Точну вартість і склад програми підкаже оператор.</p>
+    </div>
+    <ul class="price">
+      {checkups.map((p) => (
+        <li class="price__row">
+          <span class="price__name">{p.name}</span>
+          <span class="price__value">{p.price} ₴</span>
+        </li>
+      ))}
+      <li class="price__row price__row--free">
+        <span class="price__name">Скринінг здоров’я 40+<span class="price__note">за державною програмою</span></span>
+        <span class="price__value">безоплатно</span>
+      </li>
+      <li class="price__row">
+        <span class="price__name">Комплекс чищення Air Flow<span class="price__note">акція</span></span>
+        <span class="price__value">1 890 ₴</span>
+      </li>
+    </ul>
+    <div class="checkup__foot">
+      <a class="btn btn--call" href={phones.main.href} data-rec="R-111,R-115"><Icon name="phone" />Записатися на Check-up</a>
+      <ul class="inline-links">
+        <li><FutureLink>Що входить у програми</FutureLink></li>
+        <li><FutureLink>Всі ціни</FutureLink></li>
+        <li><FutureLink>Акції</FutureLink></li>
+      </ul>
+    </div>
+  </div>
+</section>
